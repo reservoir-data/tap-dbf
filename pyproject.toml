@@ -2,7 +2,7 @@
 build-backend = "hatchling.build"
 requires = [
   "hatch-vcs==0.5",
-  "hatchling==1.29",
+  "hatchling==1.33",
 ]
 
 [project]
@@ -24,6 +24,7 @@ classifiers = [
   "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.14",
   "Programming Language :: Python :: 3.15",
+  "Programming Language :: Python :: 3.16",
   "Topic :: Database",
 ]
 dynamic = [
@@ -71,7 +72,6 @@ testing = [
 typing = [
   "mypy>=2.1",
   "ty>=0.0.50",
-  "typing-extensions>=4.7.1; python_version<'3.11'",
 ]
 
 [tool.hatch.version]
@@ -79,11 +79,12 @@ source = "vcs"
 fallback-version = "0.0.0.dev0"
 
 [tool.uv]
-required-version = ">=0.10"
+required-version = ">=0.13"
 prerelease = "allow"
 preview = true
 
 [tool.ruff]
+required-version = ">=0.17"
 preview = true
 [tool.ruff.lint]
 select = [
@@ -114,7 +115,7 @@ DEP002 = [
 ]
 
 [tool.pyproject-fmt]
-max_supported_python = "3.15"
+max_supported_python = "3.16"
 table_format = "long"
 
 [tool.mypy]
@@ -142,7 +143,7 @@ strict = true
 testpaths = [ "tests" ]
 
 [tool.tox]
-requires = [ "tox>=4.55", "tox-gh>=1.6.1", "tox-uv>=1.35" ]
+requires = [ "tox>=4.67", "tox-gh>=1.9.4", "tox-uv>=1.37" ]
 env_list = [
   "dependencies",
   "test",
@@ -177,8 +178,7 @@ pass_env = [ "TAP_DBF_*" ]
 set_env = { PYO3_USE_ABI3_FORWARD_COMPATIBILITY = "1" }
 commands = [ [ "pytest", { replace = "posargs", default = [ "tests" ], extend = true } ] ]
 [tool.tox.gh]
+python."3.16" = [ "3.16" ]
 python."3.15" = [ "3.15", "dependencies", "typing" ]
 python."3.14" = [ "3.14" ]
 python."3.13" = [ "3.13" ]
-python."3.12" = [ "3.12" ]
-python."3.11" = [ "3.11" ]

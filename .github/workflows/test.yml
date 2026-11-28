@@ -31,13 +31,13 @@ permissions:
 env:
   FORCE_COLOR: 1
   # renovate: datasource=pypi depName=uv
-  UV_VERSION: 0.12.8
+  UV_VERSION: ~=0.13.10
   # renovate: datasource=pypi depName=tox
-  TOX_VERSION: 4.58.0
+  TOX_VERSION: ~=4.67.16
   # renovate: datasource=pypi depName=tox-gh
-  TOX_GH_VERSION: 1.8.0
+  TOX_GH_VERSION: ~=1.9.4
   # renovate: datasource=pypi depName=tox-uv
-  TOX_UV_VERSION: 1.36.0
+  TOX_UV_VERSION: ~=1.37.9
 
 jobs:
   build-package:
@@ -46,11 +46,11 @@ jobs:
     outputs:
       supported-python-versions: ${{ steps.baipp.outputs.supported_python_classifiers_json_array }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: hynek/build-and-inspect-python-package@67230f7b8410ae0052b39c1efc89d89fff43ff10 # v3.0.2
+      - uses: hynek/build-and-inspect-python-package@v3.0.2
         id: baipp
 
   tests:
@@ -63,22 +63,22 @@ jobs:
         python-version: ${{ fromJson(needs.build-package.outputs.supported-python-versions) }}
 
     steps:
-    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - uses: actions/checkout@v7.0.1
       with:
         fetch-depth: 0
         persist-credentials: false
-    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+    - uses: actions/setup-python@v7.1.0
       id: setup-python
       with:
         python-version: ${{ matrix.python-version }}
         allow-prereleases: true
-    - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+    - uses: astral-sh/setup-uv@v10.4.0
       with:
         version: ${{ env.UV_VERSION }}
     - name: Run
       run: >
         uvx
-        --with tox-uv=="${TOX_UV_VERSION}"
-        --with tox-gh=="${TOX_GH_VERSION}"
-        --with tox=="${TOX_VERSION}"
+        --with "tox-uv${TOX_UV_VERSION}"
+        --with "tox-gh${TOX_GH_VERSION}"
+        --with "tox${TOX_VERSION}"
         tox
