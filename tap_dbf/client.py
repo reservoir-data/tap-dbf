@@ -8,7 +8,7 @@ from __future__ import annotations
 import collections
 import datetime as dt
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, override
+from typing import TYPE_CHECKING, Any, Protocol, cast, override
 
 from dbfread import DBF
 from dbfread.dbf import expand_year, ifind
@@ -19,6 +19,15 @@ if TYPE_CHECKING:
     from collections.abc import Generator
 
     from fsspec import AbstractFileSystem
+
+
+class DBFHeader(Protocol):
+    """Typing-only protocol."""
+
+    year: int
+    month: int
+    day: int
+    headerlen: int
 
 
 class FilesystemDBF(DBF):  # type: ignore[misc]
@@ -72,7 +81,7 @@ class FilesystemDBF(DBF):  # type: ignore[misc]
 
         # Filled in by self._read_headers()
         self.memofilename = None
-        self.header: Any | None = None
+        self.header: DBFHeader | None = None
         self.fields: list[Any] = []  # namedtuples
         self.field_names: list[str] = []  # strings
 
@@ -81,11 +90,13 @@ class FilesystemDBF(DBF):  # type: ignore[misc]
             self._read_field_headers(infile)
             self._check_headers()
 
+            header = cast("DBFHeader", self.header)
+
             try:
                 self.date = dt.date(
-                    expand_year(self.header.year),  # type: ignore[attr-defined]  # ty:ignore[unresolved-attribute]
-                    self.header.month,  # type: ignore[attr-defined]  # ty:ignore[unresolved-attribute]
-                    self.header.day,  # type: ignore[attr-defined]  # ty:ignore[unresolved-attribute]
+                    expand_year(header.year),
+                    header.month,
+                    header.day,
                 )
             except ValueError:
                 # Invalid date or '\x00\x00\x00'.
@@ -110,7 +121,8 @@ class FilesystemDBF(DBF):  # type: ignore[misc]
 
         with self.filesystem.open(self.filename, "rb") as infile:
             # Skip to first record.
-            infile.seek(self.header.headerlen, 0)  # type: ignore[union-attr]  # ty:ignore[unresolved-attribute]
+            header = cast("DBFHeader", self.header)
+            infile.seek(header.headerlen, 0)
 
             while True:
                 sep = infile.read(1)
@@ -146,7 +158,8 @@ class FilesystemDBF(DBF):  # type: ignore[misc]
             self._open_memofile() as memofile,
         ):
             # Skip to first record.
-            infile.seek(self.header.headerlen, 0)  # type: ignore[union-attr]  # ty:ignore[unresolved-attribute]
+            header = cast("DBFHeader", self.header)
+            infile.seek(header.headerlen, 0)
 
             if not self.raw:
                 field_parser = self.parserclass(self, memofile)
