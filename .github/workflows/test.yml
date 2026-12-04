@@ -21,10 +21,3 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
-    with:
-      runtime-paths: |
-        tap_dbf/**
-        tests/**
-        pyproject.toml
-        uv.lock
-        .github/workflows/**
