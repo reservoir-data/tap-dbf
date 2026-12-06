@@ -113,6 +113,9 @@ DEP002 = [
   "s3fs",
   "tap-dbf",
 ]
+[tool.deptry.package_module_name_map]
+gcsfs = "gcsfs"
+s3fs = "s3fs"
 
 [tool.pyproject-fmt]
 max_supported_python = "3.16"
@@ -153,6 +156,7 @@ env_list = [
 description = "check for unused, missing and transitive dependencies"
 dependency_groups = [ "dev" ]
 commands = [ [ "deptry", "src" ] ]
+labels = [ "check" ]
 [tool.tox.env.sync]
 description = "run tap with sample data"
 base_python_file = [ ".python-version" ]
@@ -169,6 +173,7 @@ commands = [
   [ "mypy", { replace = "posargs", default = [ "src", "tests" ], extend = true } ],
   [ "ty", "check", { replace = "posargs", default = [ "src", "tests" ], extend = true } ],
 ]
+labels = [ "check" ]
 [tool.tox.env_run_base]
 runner = "uv-venv-lock-runner"
 description = "run tests on Python {py_dot_ver}"
