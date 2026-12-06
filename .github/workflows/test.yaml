@@ -17,7 +17,7 @@ permissions: {}
 
 jobs:
   ci:
-    uses: reservoir-data/actions/.github/workflows/test-python.yml@9ae5093f0846764516bdc2741d9de3d6f967a91b # v0.0.1-alpha.1
+    uses: reservoir-data/actions/.github/workflows/test-python.yaml@a9dbbd12c9bc17d45d6a151c0a594f75ee81d9d7 # v0.0.1-alpha.3
     permissions:
       contents: read
       pull-requests: read
