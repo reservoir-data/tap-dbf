@@ -39,7 +39,7 @@ repos:
       - pyjson5==2.0.1
 
 - repo: https://github.com/astral-sh/uv-pre-commit
-  rev: "0.13.10"
+  rev: "0.13.13"
   hooks:
     - id: uv-lock
     - id: uv-sync
