@@ -43,13 +43,16 @@ name = "Edgar R. Mondragón"
 email = "edgarrm358@gmail.com"
 [project.optional-dependencies]
 all = [
-  "tap-dbf[gcs,s3]",
+  "tap-dbf[gcs,s3,sftp]",
 ]
 gcs = [
   "gcsfs~=2026.10.1",
 ]
 s3 = [
   "s3fs~=2026.9.0",
+]
+sftp = [
+  "paramiko>=3.5",
 ]
 [project.urls]
 Documentation = "https://github.com/reservoir-data/tap-dbf#readme"
@@ -65,9 +68,11 @@ dev = [
   { include-group = "typing" },
 ]
 testing = [
+  "pyftpdlib>=2.2",
   "pytest>=9",
   "pytest-github-actions-annotate-failures~=0.4.2",
   "singer-sdk[testing]",
+  "testcontainers>=4.15",
 ]
 typing = [
   "mypy>=2.1",
@@ -110,6 +115,7 @@ preview = true
 [tool.deptry.per_rule_ignores]
 DEP002 = [
   "gcsfs",
+  "paramiko",
   "s3fs",
   "tap-dbf",
 ]
@@ -135,6 +141,7 @@ warn_unused_configs = true
 overrides = [ { module = [
     "dbfread.*",
     "fsspec.*",
+    "pyftpdlib.*",
   ], ignore_missing_imports = true } ]
 
 [tool.pytest]

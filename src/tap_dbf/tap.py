@@ -245,6 +245,50 @@ class TapDBF(Tap):
             ),
             description="GCS configuration.",
         ),
+        th.Property(
+            "sftp",
+            th.ObjectType(
+                th.Property(
+                    "username",
+                    th.StringType,
+                    description="The SFTP username.",
+                ),
+                th.Property(
+                    "password",
+                    th.StringType,
+                    secret=True,
+                    description="The SFTP password.",
+                ),
+                th.Property(
+                    "key_filename",
+                    th.StringType,
+                    description="Path to a private key file to authenticate with.",
+                ),
+            ),
+            description="SFTP configuration.",
+        ),
+        th.Property(
+            "ftp",
+            th.ObjectType(
+                th.Property(
+                    "username",
+                    th.StringType,
+                    description="The FTP username.",
+                ),
+                th.Property(
+                    "password",
+                    th.StringType,
+                    secret=True,
+                    description="The FTP password.",
+                ),
+                th.Property(
+                    "tls",
+                    th.BooleanType,
+                    description="Whether to use FTP over TLS.",
+                ),
+            ),
+            description="FTP configuration.",
+        ),
     ).to_dict()
 
     @override
@@ -260,12 +304,15 @@ class TapDBF(Tap):
         url = urlparse(fs_root)
         protocol = url.scheme
 
+        fs_class = fsspec.get_filesystem_class(protocol)
         storage_options = {
+            # Host, port and credentials embedded in the URL, e.g. for (S)FTP
+            **fs_class._get_kwargs_from_urls(urlunparse(url._replace(query=""))),  # ruff: ignore[private-member-access]
             **dict(parse_qsl(url.query)),
             **self.config.get(protocol, {}),
         }
 
-        fs: AbstractFileSystem = fsspec.filesystem(url.scheme, **storage_options)
+        fs: AbstractFileSystem = fsspec.filesystem(protocol, **storage_options)
 
         path = url.path + self.config["path"]
         if not url.hostname:
