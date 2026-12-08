@@ -186,6 +186,7 @@ runner = "uv-venv-lock-runner"
 description = "run tests on Python {py_dot_ver}"
 pip_pre = true
 dependency_groups = [ "testing" ]
+extras = [ "sftp" ]
 pass_env = [ "TAP_DBF_*" ]
 set_env = { PYO3_USE_ABI3_FORWARD_COMPATIBILITY = "1" }
 commands = [ [ "pytest", { replace = "posargs", default = [ "tests" ], extend = true } ] ]
