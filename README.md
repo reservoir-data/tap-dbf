@@ -15,6 +15,14 @@ Singer tap for the [dBase file format](https://en.wikipedia.org/wiki/.dbf).
 | s3.endpoint_url | False | None | The S3 endpoint URL. |
 | gcs | False | None | GCS configuration. |
 | gcs.token | False | None | OAuth 2.0 token for GCS. |
+| sftp | False | None | SFTP configuration. |
+| sftp.username | False | None | The SFTP username. |
+| sftp.password | False | None | The SFTP password. |
+| sftp.key_filename | False | None | Path to a private key file to authenticate with. |
+| ftp | False | None | FTP configuration. |
+| ftp.username | False | None | The FTP username. |
+| ftp.password | False | None | The FTP password. |
+| ftp.tls | False | None | Whether to use FTP over TLS. |
 | stream_maps | False | None | Config object for stream maps capability. For more information check out [Stream Maps](https://sdk.meltano.com/en/latest/stream_maps.html). |
 | stream_map_config | False | None | User-defined config values to be used within map expressions. |
 | faker_config | False | None | Config for the [`Faker`](https://faker.readthedocs.io/en/master/) instance variable `fake` used within map expressions. Only applicable if the plugin specifies `faker` as an addtional dependency (through the `singer-sdk` `faker` extra or directly). |
@@ -107,6 +115,48 @@ Example configuration:
 ```
 
 See https://gcsfs.readthedocs.io/en/latest/#credentials for more information about the `token` key.
+
+### SFTP
+
+You need to install the package with the `sftp` extra:
+
+```shell
+pip install 'tap-dbf[sftp]'
+```
+
+Example configuration:
+
+```json
+{
+  "path": "/files/*.dbf",
+  "fs_root": "sftp://sftp.example.com:22",
+  "ignore_missing_memofile": true,
+  "sftp": {
+    "username": "someUser",
+    "password": "somePassword"
+  }
+}
+```
+
+Use `sftp.key_filename` instead of `sftp.password` to authenticate with a private key.
+
+### FTP
+
+No extra is needed. Example configuration:
+
+```json
+{
+  "path": "/files/*.dbf",
+  "fs_root": "ftp://ftp.example.com:21",
+  "ignore_missing_memofile": true,
+  "ftp": {
+    "username": "someUser",
+    "password": "somePassword"
+  }
+}
+```
+
+Set `ftp.tls` to `true` to connect over FTPS.
 
 ## Roadmap
 

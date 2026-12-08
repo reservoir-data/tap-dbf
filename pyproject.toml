@@ -24,7 +24,6 @@ classifiers = [
   "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.14",
   "Programming Language :: Python :: 3.15",
-  "Programming Language :: Python :: 3.16",
   "Topic :: Database",
 ]
 dynamic = [
@@ -43,13 +42,16 @@ name = "Edgar R. Mondragón"
 email = "edgarrm358@gmail.com"
 [project.optional-dependencies]
 all = [
-  "tap-dbf[gcs,s3]",
+  "tap-dbf[gcs,s3,sftp]",
 ]
 gcs = [
   "gcsfs~=2026.10.1",
 ]
 s3 = [
   "s3fs~=2026.9.0",
+]
+sftp = [
+  "paramiko>=3.5",
 ]
 [project.urls]
 Documentation = "https://github.com/reservoir-data/tap-dbf#readme"
@@ -65,9 +67,11 @@ dev = [
   { include-group = "typing" },
 ]
 testing = [
+  "pyftpdlib>=2.2",
   "pytest>=9",
   "pytest-github-actions-annotate-failures~=0.4.2",
   "singer-sdk[testing]",
+  "testcontainers>=4.15",
 ]
 typing = [
   "mypy>=2.1",
@@ -110,6 +114,7 @@ preview = true
 [tool.deptry.per_rule_ignores]
 DEP002 = [
   "gcsfs",
+  "paramiko",
   "s3fs",
   "tap-dbf",
 ]
@@ -118,7 +123,7 @@ gcsfs = "gcsfs"
 s3fs = "s3fs"
 
 [tool.pyproject-fmt]
-max_supported_python = "3.16"
+max_supported_python = "3.15"
 table_format = "long"
 
 [tool.mypy]
@@ -135,6 +140,7 @@ warn_unused_configs = true
 overrides = [ { module = [
     "dbfread.*",
     "fsspec.*",
+    "pyftpdlib.*",
   ], ignore_missing_imports = true } ]
 
 [tool.pytest]
@@ -179,6 +185,7 @@ runner = "uv-venv-lock-runner"
 description = "run tests on Python {py_dot_ver}"
 pip_pre = true
 dependency_groups = [ "testing" ]
+extras = [ "sftp" ]
 pass_env = [ "TAP_DBF_*" ]
 set_env = { PYO3_USE_ABI3_FORWARD_COMPATIBILITY = "1" }
 commands = [ [ "pytest", { replace = "posargs", default = [ "tests" ], extend = true } ] ]
