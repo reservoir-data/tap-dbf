@@ -30,10 +30,10 @@ class DBFHeader(Protocol):
     headerlen: int
 
 
-class FilesystemDBF(DBF):  # type: ignore[misc]
+class FilesystemDBF(DBF):  # mypy: ignore[misc]
     """A DBF implementation that can open files in arbitrary filesystems."""
 
-    def __init__(  # ruff: ignore[too-many-arguments]
+    def __init__(  # ruff: ignore[too-many-parameters]
         self,
         filename: str,
         filesystem: AbstractFileSystem,

@@ -55,7 +55,7 @@ def get_tap_test_class_from_fixture(
         **kwargs,
     )
 
-    class FixtureTapTestClass(base):  # type: ignore[misc]
+    class FixtureTapTestClass(base):  # mypy: ignore[misc]
         """Tap test class that builds its runner from a config fixture."""
 
         @pytest.fixture(scope="class")

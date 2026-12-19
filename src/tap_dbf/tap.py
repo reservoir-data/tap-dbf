@@ -112,8 +112,8 @@ def _patch_open(func: OpenFunc) -> OpenFunc:
         The original `builtins.open` function.
     """
     old_impl = builtins.open
-    builtins.open = func  # type: ignore[assignment]  # ty:ignore[invalid-assignment]
-    return old_impl  # type: ignore[return-value]  # ty:ignore[invalid-explicit-return]
+    builtins.open = func  # mypy: ignore[assignment]  # ty:ignore[invalid-assignment]
+    return old_impl  # mypy: ignore[return-value]  # ty:ignore[invalid-explicit-return]
 
 
 class DBFStream(Stream):

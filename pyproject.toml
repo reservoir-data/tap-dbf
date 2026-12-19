@@ -74,8 +74,8 @@ testing = [
   "testcontainers>=4.15",
 ]
 typing = [
-  "mypy>=2.1",
-  "ty>=0.0.50",
+  "mypy>=2.5",
+  "ty>=1.5",
 ]
 
 [tool.hatch.version]
@@ -88,7 +88,7 @@ prerelease = "allow"
 preview = true
 
 [tool.ruff]
-required-version = ">=0.17"
+required-version = ">=0.17.8"
 preview = true
 [tool.ruff.lint]
 select = [
